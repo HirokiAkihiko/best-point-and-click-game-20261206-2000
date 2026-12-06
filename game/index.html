@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Lamp of Tanjung Api</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="800" aria-label="The Last Lamp of Tanjung Api: a point and click game in a lighthouse lamp room"></canvas>
+  <div id="hotspot-label" hidden></div>
+  <section id="dialogue" aria-live="polite">
+    <p id="speaker">MIRA</p>
+    <p id="line">The lamp is dark, the storm is coming, and the ferry is still out there. I have to relight it before midnight.</p>
+  </section>
+  <section id="inventory" aria-label="Inventory">
+    <span id="inv-title">PACK</span>
+    <div id="slots"></div>
+    <span id="hint">Tab: next hotspot &middot; Enter: use &middot; 1-9: pick item &middot; H: hint</span>
+  </section>
+  <div id="toast" hidden></div>
+</main>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
