@@ -42,6 +42,8 @@ export function paintScene(ctx, state, timeMs) {
   paintDrawer(ctx, state);
   paintRug(ctx, state);
   paintStove(ctx, lit);
+  paintChartTable(ctx, state);
+  paintWallDressing(ctx, state, time);
   paintBram(ctx, state, time);
   paintMira(ctx, state, time);
   paintCat(ctx, state, time);
@@ -107,12 +109,25 @@ function paintWindow(ctx, state, time, lit) {
   ctx.fill();
   ctx.strokeStyle = 'rgba(200,220,255,0.55)';
   ctx.lineWidth = 2;
-  for (let i = 0; i < 14; i += 1) {
+  for (let i = 0; i < 26; i += 1) {
     const x = 70 + ((i * 53 + time * 90) % 220);
     const y = 110 + ((i * 37) % 180);
     ctx.beginPath();
     ctx.moveTo(x, y);
     ctx.lineTo(x - 6, y + 16);
+    ctx.stroke();
+  }
+  const flashPhase = time % 9;
+  if (flashPhase < 0.14) {
+    ctx.fillStyle = `rgba(230,238,255,${0.5 - flashPhase * 3})`;
+    ctx.fillRect(55, 95, 250, 250);
+    ctx.strokeStyle = '#eef4ff';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(215, 100);
+    ctx.lineTo(192, 168);
+    ctx.lineTo(208, 168);
+    ctx.lineTo(178, 238);
     ctx.stroke();
   }
   ctx.restore();
@@ -172,6 +187,25 @@ function paintLamp(ctx, state, time, lit) {
   ctx.lineTo(595, 170);
   ctx.closePath();
   ctx.fill();
+  ctx.strokeStyle = 'rgba(240,220,170,0.5)';
+  ctx.lineWidth = 3;
+  for (let ring = 0; ring < 3; ring += 1) {
+    ctx.beginPath();
+    ctx.ellipse(640, 235, 16 + ring * 13, 46 + ring * 20, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  if (!state.flags.glassCleaned && !lit) {
+    ctx.fillStyle = 'rgba(24,20,16,0.38)';
+    ctx.beginPath();
+    ctx.ellipse(620, 208, 15, 20, 0.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(660, 258, 13, 17, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(640, 282, 20, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
   ctx.strokeStyle = '#5a3d16';
   ctx.lineWidth = 5;
   ctx.stroke();
@@ -285,6 +319,111 @@ function paintStove(ctx, lit) {
   ctx.beginPath();
   ctx.ellipse(940, 524, 14, 17, 0, 0, Math.PI * 2);
   ctx.fill();
+  ctx.fillStyle = '#22242a';
+  ctx.fillRect(932, 420, 16, 62);
+  ctx.fillStyle = '#6a7078';
+  ctx.beginPath();
+  ctx.ellipse(905, 470, 20, 12, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillRect(892, 452, 26, 18);
+  ctx.strokeStyle = '#6a7078';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(922, 458, 7, -1.2, 1.2);
+  ctx.stroke();
+}
+
+function paintChartTable(ctx, state) {
+  ctx.fillStyle = '#4a2f1a';
+  roundRect(ctx, 70, 590, 250, 76, 6);
+  ctx.fill();
+  ctx.fillStyle = '#3a2412';
+  ctx.fillRect(84, 648, 14, 26);
+  ctx.fillRect(292, 648, 14, 26);
+  ctx.fillStyle = '#e8dcc0';
+  ctx.save();
+  ctx.translate(195, 626);
+  ctx.rotate(-0.04);
+  ctx.fillRect(-104, -26, 208, 52);
+  ctx.strokeStyle = '#a33d2e';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(-96, 16);
+  ctx.quadraticCurveTo(-30, -14, 30, 2);
+  ctx.quadraticCurveTo(66, 10, 96, -10);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(60,80,120,0.6)';
+  ctx.lineWidth = 1;
+  for (let i = -3; i <= 3; i += 1) {
+    ctx.beginPath();
+    ctx.moveTo(i * 28, -26);
+    ctx.lineTo(i * 28, 26);
+    ctx.stroke();
+  }
+  ctx.fillStyle = '#2e4a6b';
+  ctx.beginPath();
+  ctx.arc(58, -8, 9, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#8a6a2f';
+  ctx.beginPath();
+  ctx.moveTo(58, -22);
+  ctx.lineTo(58, 6);
+  ctx.moveTo(44, -8);
+  ctx.lineTo(72, -8);
+  ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle = '#c9a24a';
+  ctx.beginPath();
+  ctx.arc(104, 606, 5, 0, Math.PI * 2);
+  ctx.arc(288, 640, 5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#e8d9b0';
+  ctx.font = '15px Georgia, serif';
+  ctx.fillText('chart table — the ferry route', 84, 692);
+}
+
+function paintWallDressing(ctx, state, time) {
+  ctx.strokeStyle = '#2e1c0e';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(1150, 60);
+  ctx.lineTo(1150, 96);
+  ctx.stroke();
+  ctx.fillStyle = '#5a3d16';
+  roundRect(ctx, 1128, 96, 44, 58, 8);
+  ctx.fill();
+  const swayGlow = 0.35 + Math.sin(time * 2.2) * 0.08;
+  ctx.fillStyle = `rgba(255,180,80,${swayGlow})`;
+  ctx.fillRect(1138, 108, 24, 30);
+  ctx.fillStyle = '#e8d9b0';
+  ctx.font = '13px Georgia, serif';
+  ctx.fillText('spare lantern', 1106, 172);
+  ctx.strokeStyle = '#8a6a3a';
+  ctx.lineWidth = 5;
+  for (let ring = 0; ring < 3; ring += 1) {
+    ctx.beginPath();
+    ctx.ellipse(1178, 636 + ring * 9, 34 - ring * 5, 10, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.fillStyle = '#e8d9b0';
+  ctx.font = '13px Georgia, serif';
+  ctx.fillText('mooring rope', 1136, 676);
+  ctx.fillStyle = '#3a2c1c';
+  roundRect(ctx, 472, 216, 64, 84, 4);
+  ctx.fill();
+  ctx.fillStyle = '#22355c';
+  ctx.fillRect(480, 224, 48, 52);
+  ctx.fillStyle = '#e8d9b0';
+  ctx.beginPath();
+  ctx.moveTo(504, 236);
+  ctx.lineTo(512, 256);
+  ctx.lineTo(496, 256);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillRect(500, 256, 8, 14);
+  ctx.fillStyle = '#e8d9b0';
+  ctx.font = '12px Georgia, serif';
+  ctx.fillText('1889', 492, 292);
 }
 
 function paintBram(ctx, state, time) {
@@ -311,7 +450,7 @@ function paintBram(ctx, state, time) {
   ctx.font = 'bold 16px Georgia, serif';
   ctx.fillText('OLD BRAM', 968, 532);
   ctx.font = '14px Georgia, serif';
-  ctx.fillText(state.flags.matchesGiven ? '“Light it, girl.”' : '“Oil, wick, flame.”', 952, 552);
+  ctx.fillText(state.flags.matchesGiven ? '“Light it, girl.”' : '“Oil, wick, glass, flame.”', 940, 552);
 }
 
 function paintMira(ctx, state, time) {
@@ -364,7 +503,7 @@ function paintCat(ctx, state, time) {
   ctx.fillRect(894, 538, 4, 3);
   ctx.fillStyle = '#e8d9b0';
   ctx.font = '15px Georgia, serif';
-  ctx.fillText('Kiko', 822, 600);
+  ctx.fillText('Kiko', 862, 606);
 }
 
 function paintBeam(ctx, time) {

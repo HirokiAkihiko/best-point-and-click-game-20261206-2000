@@ -31,6 +31,7 @@ const ICONS = {
   key: '<svg width="22" height="22" viewBox="0 0 22 22"><circle cx="7" cy="11" r="5" fill="none" stroke="#ffbf47" stroke-width="3"/><path d="M11 11 h9 M17 11 v4 M20 11 v3" stroke="#ffbf47" stroke-width="3"/></svg>',
   oil: '<svg width="22" height="22" viewBox="0 0 22 22"><path d="M5 8 h9 l3 4 v6 a2 2 0 0 1 -2 2 H7 a2 2 0 0 1 -2 -2 Z" fill="#2e6b8a"/><path d="M14 8 l4 -4" stroke="#2e6b8a" stroke-width="3"/></svg>',
   matches: '<svg width="22" height="22" viewBox="0 0 22 22"><rect x="5" y="8" width="3" height="12" rx="1" fill="#c9a24a"/><circle cx="6.5" cy="6" r="3" fill="#ff6a2e"/><rect x="12" y="8" width="3" height="12" rx="1" fill="#c9a24a"/><circle cx="13.5" cy="6" r="3" fill="#ff6a2e"/></svg>',
+  rag: '<svg width="22" height="22" viewBox="0 0 22 22"><path d="M4 6 q4 -3 8 0 q4 3 8 0 v10 q-4 3 -8 0 q-4 -3 -8 0 Z" fill="#7a7f8a"/><path d="M7 10 q3 -2 6 0 M7 14 q3 -2 6 0" stroke="#4a4f58" stroke-width="2" fill="none"/></svg>',
 };
 
 function renderInventory() {

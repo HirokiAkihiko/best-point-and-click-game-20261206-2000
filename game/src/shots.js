@@ -15,7 +15,7 @@ export function stageShot(state, name) {
       remember(state, 'drawerUnlocked');
       giveItem(state, 'key');
       giveItem(state, 'oil');
-      state.inventory = ['notebook', 'wick', 'oil'];
+      state.inventory = ['notebook', 'wick', 'oil', 'rag'];
       say(state, 'MIRA', LINES.drawerOpen);
       return state;
     }
@@ -25,8 +25,9 @@ export function stageShot(state, name) {
       remember(state, 'talkedToBram');
       remember(state, 'matchesGiven');
       remember(state, 'lampOiled');
-      state.inventory = ['notebook', 'wick', 'matches'];
-      say(state, 'BRAM', 'BRAM: Oil in the lamp, wick in your pack, match in your hand. Fit the wick, then strike — in that order.');
+      remember(state, 'wickFitted');
+      state.inventory = ['notebook', 'rag', 'matches'];
+      say(state, 'BRAM', 'BRAM: Oil in the lamp, wick fitted, match in your hand. Wipe the soot off the glass, then strike — in that order.');
       return state;
     }
     case 'finale': {
@@ -36,9 +37,10 @@ export function stageShot(state, name) {
       remember(state, 'matchesGiven');
       remember(state, 'lampOiled');
       remember(state, 'wickFitted');
+      remember(state, 'glassCleaned');
       remember(state, 'lampLit');
       remember(state, 'won');
-      state.inventory = ['notebook', 'wick'];
+      state.inventory = ['notebook'];
       say(state, 'MIRA', LINES.lampLit);
       return state;
     }

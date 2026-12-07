@@ -7,7 +7,12 @@ export const ITEMS = {
   notebook: {
     id: 'notebook',
     name: "Keeper's Notebook",
-    blurb: 'Bram’s handwriting: oil, then wick, then flame. Never flame first.',
+    blurb: 'Bram’s handwriting: oil, wick, wipe the glass, then flame. Never flame first.',
+  },
+  rag: {
+    id: 'rag',
+    name: 'Soot Rag',
+    blurb: 'A keeper’s rag, stiff with old soot. It scrubs the lamp glass clear.',
   },
   wick: {
     id: 'wick',
@@ -50,6 +55,8 @@ export function freshState() {
       matchesGiven: false,
       lampOiled: false,
       wickFitted: false,
+      glassCleaned: false,
+      chartRead: false,
       lampLit: false,
       catPetted: false,
       windowSeen: false,
@@ -88,11 +95,12 @@ export function say(state, speaker, line) {
 }
 
 export function lampReady(state) {
-  return state.flags.lampOiled && state.flags.wickFitted;
+  return state.flags.lampOiled && state.flags.wickFitted && state.flags.glassCleaned;
 }
 
 export function lampProgress(state) {
-  if (state.flags.lampLit) return 3;
+  if (state.flags.lampLit) return 4;
+  if (state.flags.glassCleaned) return 3;
   if (state.flags.wickFitted) return 2;
   if (state.flags.lampOiled) return 1;
   return 0;

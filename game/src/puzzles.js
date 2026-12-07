@@ -16,6 +16,7 @@ export const HOTSPOTS = [
   { id: 'rug', label: 'Worn Rug', x: 620, y: 520, w: 220, h: 60, kind: 'rug' },
   { id: 'cat', label: 'Kiko the Cat', x: 780, y: 520, w: 120, h: 70, kind: 'cat' },
   { id: 'mira', label: 'Mira', x: 700, y: 340, w: 110, h: 200, kind: 'mira' },
+  { id: 'chart', label: 'Chart Table', x: 70, y: 565, w: 250, h: 105, kind: 'chart' },
 ];
 
 export function hotspotAt(x, y) {
@@ -27,6 +28,7 @@ export function hotspotLabel(state, spot) {
   if (spot.id === 'lamp') {
     if (state.flags.lampLit) return 'The Great Lamp (burning)';
     if (lampReady(state)) return 'The Great Lamp (ready for flame)';
+    if (state.flags.lampOiled && state.flags.wickFitted) return 'The Great Lamp (sooty glass)';
     return 'The Great Lamp (dark)';
   }
   return spot.label;
@@ -51,6 +53,7 @@ export function activateHotspot(state, spot) {
     case 'cat': return petCat(state);
     case 'telescope': return lookTelescope(state);
     case 'mira': return lookAtMira(state);
+    case 'chart': return readChart(state);
     default: return state;
   }
 }
@@ -68,6 +71,7 @@ function openDrawer(state, item) {
     remember(state, 'drawerUnlocked');
     takeItem(state, 'key');
     giveItem(state, 'oil');
+    giveItem(state, 'rag');
     state.selectedItem = null;
     return say(state, 'MIRA', LINES.drawerOpen);
   }
@@ -88,7 +92,14 @@ function touchLamp(state, item) {
     state.selectedItem = null;
     return say(state, 'MIRA', LINES.lampWicked);
   }
+  if (item === 'rag' && !state.flags.glassCleaned) {
+    remember(state, 'glassCleaned');
+    takeItem(state, 'rag');
+    state.selectedItem = null;
+    return say(state, 'MIRA', LINES.lampCleaned);
+  }
   if (item === 'matches' && lampReady(state)) return lightLamp(state);
+  if (item === 'matches' && state.flags.lampOiled && state.flags.wickFitted) return say(state, 'MIRA', LINES.wrongClean);
   if (item === 'matches') return say(state, 'MIRA', LINES.wrongMatch);
   if (item === 'wick' && !state.flags.lampOiled) return say(state, 'MIRA', LINES.wrongWick);
   if (item === 'oil' && state.flags.lampOiled) return say(state, 'MIRA', LINES.lampWicked);
@@ -145,6 +156,12 @@ function lookTelescope(state) {
 function lookAtMira(state) {
   if (state.flags.lampLit) return say(state, 'MIRA', LINES.win);
   return say(state, 'MIRA', 'MIRA: Me — apprentice keeper, one dark lamp, one storm, and a notebook full of Bram’s rules.');
+}
+
+function readChart(state) {
+  const first = !state.flags.chartRead;
+  remember(state, 'chartRead');
+  return say(state, 'MIRA', first ? LINES.chartFirst : LINES.chartAgain);
 }
 
 export { useSelectedOn };
